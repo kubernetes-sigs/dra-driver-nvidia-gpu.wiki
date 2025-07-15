@@ -131,12 +131,15 @@ pod "imex-channel-injection" deleted
 
 ### 2) Multi-node `nvbandwidth` test (with MPI)
 
-Install the MPI Operator:
+A two-node `nvbandwidth` test that consumes four GPUs on each node.
+
+#### Install the MPI Operator
 ```
 kubectl create -f https://github.com/kubeflow/mpi-operator/releases/download/v0.6.0/mpi-operator.yaml
 ```
 
-Run a two-node `nvbandwidth` test that consumes four GPUs on each node:
+#### Create the spec file
+
 ```
 cat <<EOF > nvbandwidth-test-job.yaml
 ---
@@ -234,6 +237,9 @@ spec:
             resourceClaimTemplateName: nvbandwidth-test-compute-domain-channel
 EOF
 ```
+
+#### Apply the spec, and inspect output
+
 ```
 $ kubectl apply -f nvbandwidth-test-job.yaml
 computedomain.resource.nvidia.com/nvbandwidth-test-compute-domain created
@@ -299,7 +305,7 @@ NOTE: The reported results may not reflect the full capabilities of the platform
 Performance can vary with software drivers, hardware clocks, and system topology.
 ```
 
-Clean up:
+#### Clean up
 ```
 $ kubectl delete -f nvbandwidth-test-job.yaml
 computedomain.resource.nvidia.com "nvbandwidth-test-compute-domain" deleted
