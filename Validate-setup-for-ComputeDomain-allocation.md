@@ -1,10 +1,22 @@
 ## Prerequisites
 
-This page assumes that
+This page assumes that you have followed the [installation instructions[TODO]](link-to-cnt-docs), and that all relevant GPU Operator components are running, and in a `Ready` state.
 
-* you have followed the installation instructions.
-* all relevant GPU Operator components are running, and in a `Ready` state.
-* all DRA driver components are running, and in a `Ready` state.
+## Validate that DRA driver is running
+
+Example:
+
+```
+$ kubectl get pod -n nvidia-dra-driver-gpu
+NAME                                                           READY   STATUS    RESTARTS   AGE
+nvidia-dra-driver-k8s-dra-driver-controller-67cb99d84b-5q7kj   1/1     Running   0          7m26s
+nvidia-dra-driver-k8s-dra-driver-kubelet-plugin-7kdg9          1/1     Running   0          7m27s
+nvidia-dra-driver-k8s-dra-driver-kubelet-plugin-bd6gn          1/1     Running   0          7m27s
+nvidia-dra-driver-k8s-dra-driver-kubelet-plugin-bzm6p          1/1     Running   0          7m26s
+nvidia-dra-driver-k8s-dra-driver-kubelet-plugin-xjm4p          1/1     Running   0          7m27s
+```
+
+Confirm all expected nodes run a `*-k8s-dra-driver-kubelet-plugin-*` pod, and that the `READY` column indicates readiness for all listed pods.
 
 ## Validate clique node labels
 
@@ -121,12 +133,12 @@ pod "imex-channel-injection" deleted
 
 ### 2) Multi-node `nvbandwidth` test (with MPI)
 
-**Install the MPI Operator:**
+Install the MPI Operator:
 ```
 kubectl create -f https://github.com/kubeflow/mpi-operator/releases/download/v0.6.0/mpi-operator.yaml
 ```
 
-**Run a two-node `nvbandwidth` test that consumes four GPUs on each node:**
+Run a two-node `nvbandwidth` test that consumes four GPUs on each node:
 ```
 cat <<EOF > nvbandwidth-test-job.yaml
 ---
