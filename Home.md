@@ -1,1 +1,4 @@
-Welcome to the k8s-dra-driver-gpu wiki!
+## Contents
+
+* Validate setup for ComputeDomain allocation
+* Validate setup for GPU allocation
