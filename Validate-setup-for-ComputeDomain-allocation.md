@@ -1,5 +1,3 @@
-## Prerequisites
-
 This page assumes that you have followed the [installation instructions[TODO]](link-to-cnt-docs), and that all relevant GPU Operator components are running, and in a `Ready` state.
 
 ## Validate that DRA driver is running
@@ -37,7 +35,7 @@ Notes for troubleshooting:
 * The [GPU Feature Discovery](https://catalog.ngc.nvidia.com/orgs/nvidia/containers/gpu-feature-discovery) component of the GPU Operator inspects the nodes and sets these labels ([docs](https://github.com/NVIDIA/k8s-device-plugin/tree/main/docs/gpu-feature-discovery#generated-labels)).
 * On a given node, per-GPU clique configuration can be inspected with e.g. `nvidia-smi -q | grep -E "ClusterUUID|CliqueId"`.
 
-## Validation workloads
+## Run validation workloads
 
 ### 1) IMEX channel injection test
 
