@@ -1,4 +1,4 @@
-This page assumes that you have followed the [installation instructions[TODO]](link-to-cnt-docs), and that all relevant GPU Operator components are running, and in a `Ready` state.
+This page assumes that you have followed the [installation instructions](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/dra-intro-install.html), and that all relevant GPU Operator components are running, and in a `Ready` state.
 
 ## Validate that DRA driver is running
 
