@@ -106,20 +106,45 @@ crw-rw-rw- 1 root root 507, 0 Feb 19 10:43 channel0
 
 ```
 $ kubectl logs -n nvidia-dra-driver-gpu -l resource.nvidia.com/computeDomain --tail=-1
+I0731 14:57:34.920143       1 main.go:176] config: &{gb-nvl-043-compute07 e273cacb-141a-478b-9c24-263c784026b9 imex-channel-injection default 6a130f54-faaa-4b8f-847f-be44ab70f917.32766 192.168.34.137}
 [...]
-IMEX Log initializing at: 3/27/2025 15:47:10.092
+I0731 14:57:34.920644       1 process.go:152] Start watchdog
+I0731 14:57:34.920685       1 main.go:233] wait for nodes update
 [...]
-[Mar 27 2025 15:47:10] [INFO] [tid 39] Identified this node as ID 0, using bind IP of '10.115.131.8', and network interface of enP5p9s0
-[Mar 27 2025 15:47:10] [INFO] [tid 39] nvidia-imex persistence file /var/run/nvidia-imex/persist.dat does not exist.  Assuming no previous importers.
-[Mar 27 2025 15:47:10] [INFO] [tid 39] NvGpu Library version matched with GPU Driver version
-[Mar 27 2025 15:47:10] [INFO] [tid 63] Started processing of incoming messages.
-[Mar 27 2025 15:47:10] [INFO] [tid 64] Started processing of incoming messages.
-[Mar 27 2025 15:47:10] [INFO] [tid 65] Started processing of incoming messages.
-[Mar 27 2025 15:47:10] [INFO] [tid 39] Creating gRPC channels to all peers (nPeers = 1).
-[Mar 27 2025 15:47:10] [INFO] [tid 66] Started processing of incoming messages.
-[Mar 27 2025 15:47:10] [INFO] [tid 39] IMEX_WAIT_FOR_QUORUM != FULL, continuing initialization without waiting for connections to all nodes.
-[Mar 27 2025 15:47:10] [INFO] [tid 67] Connection established to node 0 with ip address 10.115.131.8. Number of times connected: 1
-[Mar 27 2025 15:47:10] [INFO] [tid 39] GPU event successfully subscribed
+I0731 14:57:34.926056       1 reflector.go:436] "Caches populated" type="*v1beta1.ComputeDomain" reflector="pkg/nvidia.com/informers/externalversions/factory.go:141"
+[...]
+I0731 14:57:35.024250       1 round_trippers.go:632] "Response" verb="PUT" url="https://10.96.0.1:443/apis/resource.nvidia.com/v1beta1/namespaces/default/computedomains/imex-channel-injection/status" status="200 OK" milliseconds=2
+I0731 14:57:35.024442       1 computedomain.go:214] IP set changed: previous: map[]; new: map[192.168.34.137:{}]
+I0731 14:57:35.024601       1 main.go:331] Current /etc/nvidia-imex/nodes_config.cfg:
+192.168.34.137
+I0731 14:57:35.024610       1 main.go:243] Got update, (re)start IMEX daemon
+I0731 14:57:35.024616       1 process.go:67] Start: /usr/bin/nvidia-imex -c /etc/nvidia-imex/config.cfg
+I0731 14:57:35.024964       1 process.go:92] Started process with pid 47
+I0731 14:57:35.024970       1 main.go:233] wait for nodes update
+I0731 14:57:35.029705       1 computedomain.go:218] IP set did not change
+WARNING: failed to open IMEX log file  errno = No such file or directory
+INFO: using stderr for IMEX logging
+IMEX Log initializing at: 7/31/2025 14:57:35.030
+[Jul 31 2025 14:57:35] [INFO] [tid 47] IMEX version 570.133.20 is running with the following configuration options
+[Jul 31 2025 14:57:35] [INFO] [tid 47] Logging level = 4
+[Jul 31 2025 14:57:35] [INFO] [tid 47] Logging file name/path = 
+[Jul 31 2025 14:57:35] [INFO] [tid 47] Append to log file = 0
+[Jul 31 2025 14:57:35] [INFO] [tid 47] Max Log file size = 1024 (MBs)
+[Jul 31 2025 14:57:35] [INFO] [tid 47] Use Syslog file = 0
+[Jul 31 2025 14:57:35] [INFO] [tid 47] IMEX Library communication bind interface = 
+[Jul 31 2025 14:57:35] [INFO] [tid 47] IMEX library communication bind port = 50000
+[Jul 31 2025 14:57:35] [INFO] [tid 47] Identified this node as ID 0, using bind IP of '192.168.34.137', and network interface of eth0
+[Jul 31 2025 14:57:35] [INFO] [tid 47] nvidia-imex persistence file /var/run/nvidia-imex/persist.dat does not exist.  Assuming no previous importers.
+[Jul 31 2025 14:57:35] [INFO] [tid 47] NvGpu Library version matched with GPU Driver version
+[Jul 31 2025 14:57:35] [INFO] [tid 71] Started processing of incoming messages.
+[...]
+[Jul 31 2025 14:57:35] [INFO] [tid 47] Creating gRPC channels to all peers (nPeers = 1).
+[Jul 31 2025 14:57:35] [INFO] [tid 74] Started processing of incoming messages.
+[Jul 31 2025 14:57:35] [INFO] [tid 47] IMEX_WAIT_FOR_QUORUM != FULL, continuing initialization without waiting for connections to all nodes.
+[Jul 31 2025 14:57:35] [INFO] [tid 75] Connection established to node 0 with ip address 192.168.34.137. Number of times connected: 1
+[Jul 31 2025 14:57:35] [INFO] [tid 47] GPU event successfully subscribed
+I0731 14:57:36.823729       1 computedomain.go:218] IP set did not change
+[...]
 ```
 
 Clean up:
