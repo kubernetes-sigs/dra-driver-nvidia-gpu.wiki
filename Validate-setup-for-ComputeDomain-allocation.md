@@ -22,7 +22,7 @@ Next up, a meaningful validation step is to confirm that all GPU nodes have been
 
 ```
 $ (echo -e "NODE\tLABEL\tCLIQUE"; kubectl get nodes -o json | \
-    jq -r '.items[] | [.metadata.name, "nvidia.com/gpu.clique", .metadata.labels["nvidia.com/gpu.clique"]] | @tsv') | \
+    /usr/bin/jq -r '.items[] | [.metadata.name, "nvidia.com/gpu.clique", .metadata.labels["nvidia.com/gpu.clique"]] | @tsv') | \
     column -t
 NODE                 LABEL                  CLIQUE
 gb-nvl-043-bianca-1  nvidia.com/gpu.clique  9277d399-0674-44a9-b64e-d85bb19ce2b0.32766
