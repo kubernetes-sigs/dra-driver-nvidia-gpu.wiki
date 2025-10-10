@@ -2,13 +2,13 @@ We push build artifacts (container images, Helm charts) to [GHCR](https://github
 
 You can Helm-install a development version by setting `oci://ghcr.io/nvidia/k8s-dra-driver-gpu` as the chart repository, and by referring to one of the specific builds via `--version` constraint.
 
-Example:
+A complete example:
 
 ```
 $ helm install \
     nvidia-dra-driver-gpu
     oci://ghcr.io/nvidia/k8s-dra-driver-gpu \
-    --version "25.8.0-dev-b3325005-chart" \
+    --version "25.8.0-dev-23d205f3-chart" \
     --namespace nvidia-dra-driver-gpu \
     --create-namespace \
     --set resources.gpus.enabled=false \
