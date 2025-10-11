@@ -20,20 +20,35 @@ Notes:
 
 ## Controlling log verbosity
 
+### During `helm install` et al.
+
+Log verbosity can be set for _all_ components using the `--set logVerbosity=<V>` parameter during `helm install ...` or `helm upgrade -i ...`.
+
+
+### Post-install
+
+The verbosity can be changed after deployment and per-component, using various finer-grained mechanisms.
+Some examples are shown below.
+
+Note that for now none of the components can update their log verbosity truly at runtime -- a pod restart is always required (to pick up mutated configuration).
+
+#### Controller
+
+Set log verbosity of just the controller pod:
+```
+kubectl set env deployment nvidia-dra-driver-gpu-controller -n nvidia-dra-driver-gpu LOG_VERBOSITY=6
+```
+This command restarts the controller pod.
+
 
 #### Kubelet plugins
-Set log verbosity across kubelet plugin instances (restarts all plugin pods):
+Set log verbosity across kubelet plugin instances:
 
 ```
 kubectl set env ds nvidia-dra-driver-gpu-kubelet-plugin -n nvidia-dra-driver-gpu LOG_VERBOSITY=6
 ```
+This command triggers a restart for all plugin pods.
 
-#### Controller
-
-Set log verbosity of just the controller pod (restarts the pod):
-```
-kubectl set env deployment nvidia-dra-driver-gpu-controller -n nvidia-dra-driver-gpu LOG_VERBOSITY=6
-```
 
 #### ComputeDomain daemons
 
