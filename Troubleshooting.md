@@ -35,7 +35,7 @@ Set log verbosity of just the controller pod (restarts the pod):
 kubectl set env deployment nvidia-dra-driver-gpu-controller -n nvidia-dra-driver-gpu LOG_VERBOSITY=6
 ```
 
-#### ComputeDomain daemon
+#### ComputeDomain daemons
 
 Set log verbosity of CD daemons started _in the future_ (this restarts the controller pod):
 ```
