@@ -72,3 +72,40 @@ A lot can go wrong, depending on the exact nature of your Kubernetes environment
 
 * [Testing ComputeDomain allocation](https://github.com/NVIDIA/k8s-dra-driver-gpu/wiki/Validate-setup-for-ComputeDomain-allocation)
 * [Testing GPU allocation](https://github.com/NVIDIA/k8s-dra-driver-gpu/wiki/Validate-setup-for-GPU-allocation)
+
+## Special topics
+
+
+### Upgrading
+
+TBD
+
+### Downgrading
+
+TBD
+
+### Feature gates
+
+TBD
+
+### Installing a Validating Admission Webhook
+
+This component is disabled by default.
+
+The webhook inspects user-given `ResourceClaim` and `ResourceClaimTemplate` specifications and validates their so-called opaque configuration parameters (user-given data otherwise not validated by the Kubernetes API server). This is helpful to enforce invariants and to provide actionable feedback to the user early in the information flow.
+
+Also see Kubernetes' [docs for admission control](https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/).
+
+To enable the webhook, first install cert-manager and its CRDs (see below); then set `webhook.enabled=true` upon Helm chart installation.
+
+```bash
+helm install \
+  --repo https://charts.jetstack.io \
+  --version v1.16.3 \
+  --create-namespace \
+  --namespace cert-manager \
+  --wait \
+  --set crds.enabled=true \
+  cert-manager \
+  cert-manager
+```
