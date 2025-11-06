@@ -11,7 +11,7 @@ kubectl logs \
     --all-containers \
     --timestamps \
     --tail=-1 \
-    > dra-driver-dbg_plugins_$(date -u +"%Y-%m-%dT%H:%M:%SZ").log
+    > dra-driver-dbg_plugins_$(date -u +"%Y-%m-%dT%H%M%SZ").log
 ```
 
 Notes:
