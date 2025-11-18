@@ -18,6 +18,39 @@ Notes:
 - In a larger-scale environment, this may fetch a lot of data.
 - Adding `--prefix` and `--timestamps` is critical for debuggability.
 
+
+#### CD daemon logs (for a specific ComputeDomain)
+
+Use this shell function (paste it into your terminal):
+```bash
+get_all_cd_daemon_logs_for_cd_name() {
+  if [ -z "$*" ]; then echo "missing arg: CD name"; return 1; fi
+  CD_NAME="$1"
+  CD_UID=$(kubectl describe computedomains.resource.nvidia.com "${CD_NAME}" | grep UID | awk '{print $2}')
+  CD_LABEL_KV="resource.nvidia.com/computeDomain=${CD_UID}"
+  _filename="dra-driver-dbg_cd-daemons_$(date -u +"%Y-%m-%dT%H%M%SZ").log.gz"
+  echo "fetching CD daemon logs for CD: $CD_LABEL_KV ($CD_NAME), creating $_filename"
+  kubectl logs \
+    -n nvidia-dra-driver-gpu \
+    -l "${CD_LABEL_KV}" \
+    --all-containers \
+    --timestamps \
+    --tail=-1 \
+    --prefix \
+    --all-containers | gzip > "${_filename}"
+}
+```
+
+Run it for a specific CD. Example:
+```
+$ get_all_cd_daemon_logs_for_cd_name imex-channel-injection
+fetching CD daemon logs for CD: resource.nvidia.com/computeDomain=a97f19b1-b41e-4266-8ecd-d2730f96dbb2 (imex-channel-injection), creating dra-driver-dbg_cd-daemons_2025-11-18T144249Z.log.gz
+```
+
+
+
+
+
 ## Controlling log verbosity
 
 ### During `helm install` et al.
