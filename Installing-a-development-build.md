@@ -4,7 +4,7 @@ You can Helm-install a development version by using `oci://ghcr.io/nvidia/k8s-dr
 
 The argument to `--version` must be an item with a `-chart` suffix from [this package list](https://github.com/NVIDIA/k8s-dra-driver-gpu/pkgs/container/k8s-dra-driver-gpu).
 
-Example: `--version "25.8.0-dev-23d205f3-chart"`.
+Example: `--version "25.12.0-dev-f8fceeae-chart"`.
 
 A complete `helm install` example:
 
@@ -12,9 +12,10 @@ A complete `helm install` example:
 $ helm install \
     nvidia-dra-driver-gpu
     oci://ghcr.io/nvidia/k8s-dra-driver-gpu \
-    --version "25.8.0-dev-23d205f3-chart" \
+    --version "25.12.0-dev-f8fceeae-chart" \
     --namespace nvidia-dra-driver-gpu \
     --create-namespace \
+    --set logVerbosity=6 \
     --set resources.gpus.enabled=false \
     --set nvidiaDriverRoot=/run/nvidia/driver
 ```
