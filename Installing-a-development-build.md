@@ -21,3 +21,5 @@ $ helm install \
 ```
 
 Of course, pick chart parameters suited for _your_ use case.
+
+If you need to take control of a specific feature gate, use a `helm` CLI flag of the following shape: `--set featureGates.IMEXDaemonsWithDNSNames=false.
