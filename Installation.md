@@ -5,7 +5,7 @@
 * [CDI](https://github.com/cncf-tags/container-device-interface?tab=readme-ov-file#how-to-configure-cdi) must be enabled in the underlying container runtime (such as containerd or CRI-O).
 * NVIDIA GPU Driver 565 or later.
 
-We recommend [installing](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/getting-started.html#common-chart-customization-options) GPU Operator v25.3.x or newer to cover the last two items on the list above (as well as for many other good reasons!).
+We recommend [installing](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/getting-started.html#common-chart-customization-options) GPU Operator v25.10.x or newer to cover the last two items on the list above (as well as for many other good reasons!).
 Soon, the preferred method to install this DRA driver will be through the GPU Operator anyway (this driver will then no longer require installation as a separate Helm chart).
 The state of this integration work can be followed [here](https://github.com/NVIDIA/gpu-operator/pull/1541).
 
@@ -33,7 +33,7 @@ If you're interested in testing nightly development builds at your own risk, hea
 
     ```
     helm install nvidia-dra-driver-gpu nvidia/nvidia-dra-driver-gpu \
-        --version="25.8.0" \
+        --version="25.8.1" \
         --create-namespace \
         --namespace nvidia-dra-driver-gpu \
         --set resources.gpus.enabled=false \
@@ -45,7 +45,7 @@ If you're interested in testing nightly development builds at your own risk, hea
 
     ```
     helm install nvidia-dra-driver-gpu nvidia/nvidia-dra-driver-gpu \
-        --version="25.8.0" \
+        --version="25.8.1" \
         --create-namespace \
         --namespace nvidia-dra-driver-gpu \
         --set resources.gpus.enabled=false
