@@ -78,7 +78,29 @@ A lot can go wrong, depending on the exact nature of your Kubernetes environment
 
 ### Upgrading
 
-TBD
+It is critical that you read and follow this section carefully.
+
+When you upgrade from "last stable" (e.g., `v25.8.1`) to "next stable" (e.g., `v25.12.0`), the driver guarantees that
+
+* old workload keeps running
+* old workload is deleteable after the upgrade
+
+To achieve that, adhere to the following order:
+
+#### 1) Update custom resource definitions
+
+The exact command for this can be found in the release notes for a particular release.
+Generally, this is to be done with `kubectl apply`, as in the following example
+
+```
+kubectl apply -f https://raw.githubusercontent.com/NVIDIA/k8s-dra-driver-gpu/refs/tags/v25.8.1/deployments/helm/nvidia-dra-driver-gpu/crds/resource.nvidia.com_computedomains.yaml
+```
+
+#### 2) Update the chart
+
+Do this by running `helm upgrade -i ...`.
+This method is decisively different from `helm uninstall ... && helm install ...` (it for example ensures to not remove service accounts underneath existing Kubernetes objects).
+
 
 ### Downgrading
 
