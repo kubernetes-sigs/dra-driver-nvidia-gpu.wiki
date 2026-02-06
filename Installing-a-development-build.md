@@ -18,7 +18,7 @@ $ helm install \
     --set logVerbosity=6 \
     --set resources.gpus.enabled=true \
     --set featureGates.DynamicMIG=true \
-    --set 'gpuResourcesEnabledOverride=true \
+    --set gpuResourcesEnabledOverride=true \
     --set nvidiaDriverRoot=/run/nvidia/driver
 ```
 
