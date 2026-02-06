@@ -10,9 +10,9 @@ A complete `helm install` example:
 
 ```
 $ helm install \
-    nvidia-dra-driver-gpu
+    nvidia-dra-driver-gpu \
     oci://ghcr.io/nvidia/k8s-dra-driver-gpu \
-    --version "25.12.0-dev-f8fceeae-chart" \
+    --version "25.12.0-dev-66e0153f-chart" \
     --namespace nvidia-dra-driver-gpu \
     --create-namespace \
     --set logVerbosity=6 \
