@@ -16,7 +16,9 @@ $ helm install \
     --namespace nvidia-dra-driver-gpu \
     --create-namespace \
     --set logVerbosity=6 \
-    --set resources.gpus.enabled=false \
+    --set resources.gpus.enabled=true \
+    --set featureGates.DynamicMIG=true \
+    --set 'gpuResourcesEnabledOverride=true \
     --set nvidiaDriverRoot=/run/nvidia/driver
 ```
 
