@@ -1,4 +1,4 @@
-This document assumes that you have followed the [installation instructions[TODO]](https://github.com/NVIDIA/k8s-dra-driver-gpu/wiki/link-to-cnt-docs), and that all relevant GPU Operator components are running, and in a Ready state.
+This document assumes that you have followed the [installation instructions](https://github.com/NVIDIA/k8s-dra-driver-gpu/wiki/Installation), and that all relevant GPU Operator components are running, and in a Ready state.
 
 ## Validate that DRA driver is running
 
