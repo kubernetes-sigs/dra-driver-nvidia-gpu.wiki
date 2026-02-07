@@ -4,15 +4,18 @@ You can Helm-install a development version by using `oci://ghcr.io/nvidia/k8s-dr
 
 The argument to `--version` must be an item with a `-chart` suffix from [this package list](https://github.com/NVIDIA/k8s-dra-driver-gpu/pkgs/container/k8s-dra-driver-gpu).
 
-Example: `--version "25.12.0-dev-f8fceeae-chart"`.
 
-A complete `helm install` example:
+### Example: install chart for specific commit 
+
+Say, you want to test commit `f8fceeae`. You have identified the chart name `25.12.0-dev-f8fceeae-chart`.
+
+A complete `helm install` example is then:
 
 ```
 helm install \
     nvidia-dra-driver-gpu \
     oci://ghcr.io/nvidia/k8s-dra-driver-gpu \
-    --version "25.12.0-dev-66e0153f-chart" \
+    --version "25.12.0-dev-f8fceeae-chart" \
     --namespace nvidia-dra-driver-gpu \
     --create-namespace \
     --set logVerbosity=6 \
@@ -24,4 +27,28 @@ helm install \
 
 Of course, pick chart parameters suited for _your_ use case.
 
-If you need to take control of a specific feature gate, use a `helm` CLI flag of the following shape: `--set featureGates.IMEXDaemonsWithDNSNames=false`.
+
+### Example: install chart for HEAD of `main`:
+
+```
+COMMIT="$(
+    curl -s -H "Accept: application/vnd.github.sha" \
+      https://api.github.com/repos/NVIDIA/k8s-dra-driver-gpu/commits/main | cut -c 1-8
+)"
+VERSION="$(
+    curl -sL https://raw.githubusercontent.com/NVIDIA/k8s-dra-driver-gpu/main/deployments/helm/nvidia-dra-driver-gpu/Chart.yaml | \
+        grep "^version:" | awk '{print $2}' | tr -d '"'
+)"
+CHART="${VERSION}-${COMMIT}-chart"
+echo "installing: '${CHART}'"
+
+helm upgrade -i nvidia-dra-driver-gpu oci://ghcr.io/nvidia/k8s-dra-driver-gpu \
+    --version "${CHART}" \
+    --namespace nvidia-dra-driver-gpu \
+    --create-namespace \
+    --set resources.gpus.enabled=true \
+    --set gpuResourcesEnabledOverride=true \
+    --set nvidiaDriverRoot=/run/nvidia/driver \
+    --wait
+```
+
