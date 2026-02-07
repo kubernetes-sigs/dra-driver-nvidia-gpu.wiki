@@ -1,6 +1,6 @@
 ## Prerequisites
 
-This page assumes that you have followed the [installation instructions](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/dra-intro-install.html), and that all relevant GPU Operator components are running, and in a `Ready` state.
+This page assumes that you have followed the [installation instructions](https://github.com/NVIDIA/k8s-dra-driver-gpu/wiki/Installation), and that all relevant GPU Operator components are running, and in a `Ready` state.
 
 As a quick reminder (to overcome common sources of error):
 - Use Kubernetes 1.32 or later, with DRA and CDI enabled on all nodes ([docs](https://kubernetes.io/docs/concepts/scheduling-eviction/dynamic-resource-allocation/#enabling-dynamic-resource-allocation), [more docs](https://github.com/cncf-tags/container-device-interface?tab=readme-ov-file#how-to-configure-cdi)).
