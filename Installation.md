@@ -93,7 +93,7 @@ The exact command for this can be found in the release notes for a particular re
 Generally, this is to be done with `kubectl apply`, as in the following example
 
 ```
-kubectl apply -f https://raw.githubusercontent.com/NVIDIA/k8s-dra-driver-gpu/refs/tags/v25.8.1/deployments/helm/nvidia-dra-driver-gpu/crds/resource.nvidia.com_computedomains.yaml
+kubectl apply -f https://raw.githubusercontent.com/NVIDIA/k8s-dra-driver-gpu/refs/tags/v25.12.0/deployments/helm/nvidia-dra-driver-gpu/crds/resource.nvidia.com_computedomains.yaml
 ```
 
 #### 2) Update the chart
