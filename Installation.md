@@ -33,7 +33,7 @@ If you're interested in testing nightly development builds at your own risk, hea
 
     ```
     helm install nvidia-dra-driver-gpu nvidia/nvidia-dra-driver-gpu \
-        --version="25.8.1" \
+        --version="25.12.0" \
         --create-namespace \
         --namespace nvidia-dra-driver-gpu \
         --set resources.gpus.enabled=false \
@@ -45,7 +45,7 @@ If you're interested in testing nightly development builds at your own risk, hea
 
     ```
     helm install nvidia-dra-driver-gpu nvidia/nvidia-dra-driver-gpu \
-        --version="25.8.1" \
+        --version="25.12.0" \
         --create-namespace \
         --namespace nvidia-dra-driver-gpu \
         --set resources.gpus.enabled=false
