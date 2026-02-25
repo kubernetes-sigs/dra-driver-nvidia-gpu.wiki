@@ -32,8 +32,7 @@ Of course, pick chart parameters suited for _your_ use case.
 
 ```
 COMMIT="$(
-    curl -sSf -H "Accept: application/vnd.github.sha" \
-      https://api.github.com/repos/NVIDIA/k8s-dra-driver-gpu/commits/main | cut -c 1-8
+    git ls-remote https://github.com/NVIDIA/k8s-dra-driver-gpu.git refs/heads/main | cut -c 1-8
 )"
 VERSION="$(
     curl -sSfL https://raw.githubusercontent.com/NVIDIA/k8s-dra-driver-gpu/main/deployments/helm/nvidia-dra-driver-gpu/Chart.yaml | \
