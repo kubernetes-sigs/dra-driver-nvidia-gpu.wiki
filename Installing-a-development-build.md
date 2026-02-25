@@ -32,11 +32,11 @@ Of course, pick chart parameters suited for _your_ use case.
 
 ```
 COMMIT="$(
-    curl -s -H "Accept: application/vnd.github.sha" \
+    curl -sSf -H "Accept: application/vnd.github.sha" \
       https://api.github.com/repos/NVIDIA/k8s-dra-driver-gpu/commits/main | cut -c 1-8
 )"
 VERSION="$(
-    curl -sL https://raw.githubusercontent.com/NVIDIA/k8s-dra-driver-gpu/main/deployments/helm/nvidia-dra-driver-gpu/Chart.yaml | \
+    curl -sSfL https://raw.githubusercontent.com/NVIDIA/k8s-dra-driver-gpu/main/deployments/helm/nvidia-dra-driver-gpu/Chart.yaml | \
         grep "^version:" | awk '{print $2}' | tr -d '"'
 )"
 CHART="${VERSION}-${COMMIT}-chart"
